@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${pageTitle}">Employee Form</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div class="page">
+    <div th:replace="~{fragments :: header('employees')}"></div>
+
+    <main class="content">
+        <section class="card form-card">
+            <div class="section-heading">
+                <div>
+                    <p class="section-kicker">Employee Profile</p>
+                    <h2 th:text="${pageTitle}"></h2>
+                    <p class="subtle form-subtitle" th:text="${formSubtitle}"></p>
+                </div>
+                <a class="button secondary" th:href="@{/employees}">Back</a>
+            </div>
+
+            <form th:attr="action=${formAction}" th:object="${employeeRequest}" method="post" class="form-grid">
+                <div>
+                    <label for="firstName">First Name</label>
+                    <input id="firstName" type="text" th:field="*{firstName}">
+                    <p class="field-error" th:if="${#fields.hasErrors('firstName')}" th:errors="*{firstName}"></p>
+                </div>
+                <div>
+                    <label for="lastName">Last Name</label>
+                    <input id="lastName" type="text" th:field="*{lastName}">
+                    <p class="field-error" th:if="${#fields.hasErrors('lastName')}" th:errors="*{lastName}"></p>
+                </div>
+                <div>
+                    <label for="email">Email</label>
+                    <input id="email" type="email" th:field="*{email}">
+                    <p class="field-error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></p>
+                </div>
+                <div>
+                    <label for="phone">Phone</label>
+                    <input id="phone" type="text" th:field="*{phone}">
+                    <p class="field-error" th:if="${#fields.hasErrors('phone')}" th:errors="*{phone}"></p>
+                </div>
+                <div>
+                    <label for="jobTitle">Job Title</label>
+                    <input id="jobTitle" type="text" th:field="*{jobTitle}">
+                    <p class="field-error" th:if="${#fields.hasErrors('jobTitle')}" th:errors="*{jobTitle}"></p>
+                </div>
+                <div>
+                    <label for="salary">Salary</label>
+                    <input id="salary" type="number" min="0" step="0.01" th:field="*{salary}">
+                    <p class="field-error" th:if="${#fields.hasErrors('salary')}" th:errors="*{salary}"></p>
+                </div>
+                <div>
+                    <label for="hireDate">Hire Date</label>
+                    <input id="hireDate" type="date" th:field="*{hireDate}">
+                    <p class="field-error" th:if="${#fields.hasErrors('hireDate')}" th:errors="*{hireDate}"></p>
+                </div>
+                <div>
+                    <label for="departmentId">Department</label>
+                    <select id="departmentId" th:field="*{departmentId}">
+                        <option value="">Select department</option>
+                        <option th:each="department : ${departments}"
+                                th:value="${department.id}"
+                                th:text="${department.name + ' - ' + department.location}"></option>
+                    </select>
+                    <p class="field-error" th:if="${#fields.hasErrors('departmentId')}" th:errors="*{departmentId}"></p>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="button primary">Save Employee</button>
+                </div>
+            </form>
+        </section>
+    </main>
+</div>
+</body>
+</html>

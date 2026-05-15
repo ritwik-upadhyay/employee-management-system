@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${pageTitle}">Department Form</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div class="page">
+    <div th:replace="~{fragments :: header('departments')}"></div>
+
+    <main class="content">
+        <section class="card form-card">
+            <div class="section-heading">
+                <div>
+                    <p class="section-kicker">Department Record</p>
+                    <h2 th:text="${pageTitle}"></h2>
+                    <p class="subtle form-subtitle" th:text="${formSubtitle}"></p>
+                </div>
+                <a class="button secondary" th:href="@{/departments}">Back</a>
+            </div>
+
+            <form th:attr="action=${formAction}" th:object="${departmentRequest}" method="post" class="form-grid">
+                <div>
+                    <label for="name">Department Name</label>
+                    <input id="name" type="text" th:field="*{name}">
+                    <p class="field-error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></p>
+                </div>
+                <div>
+                    <label for="location">Location</label>
+                    <input id="location" type="text" th:field="*{location}">
+                    <p class="field-error" th:if="${#fields.hasErrors('location')}" th:errors="*{location}"></p>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="button primary">Save Department</button>
+                </div>
+            </form>
+        </section>
+    </main>
+</div>
+</body>
+</html>

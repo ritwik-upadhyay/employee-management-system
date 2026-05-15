@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Error</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div class="page">
+    <main class="content">
+        <section class="card error-card">
+            <p class="eyebrow">Request Failed</p>
+            <h1 th:text="${error}">Error</h1>
+            <p class="subtle" th:text="${message}">Something went wrong.</p>
+            <p class="badge" th:text="'Status: ' + ${status}">Status: 500</p>
+            <a class="button primary" th:href="@{/employees}">Return to Dashboard</a>
+        </section>
+    </main>
+</div>
+</body>
+</html>

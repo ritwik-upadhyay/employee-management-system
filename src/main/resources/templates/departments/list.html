@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Departments</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div class="page">
+    <div th:replace="~{fragments :: header('departments')}"></div>
+
+    <main class="content">
+        <section class="hero-panel compact">
+            <div class="hero-copy">
+                <p class="eyebrow">Organization Structure</p>
+                <h2>Manage the department catalogue used across workforce records and internal reporting.</h2>
+                <p class="subtle">Maintain department identity, location ownership, and the organizational structure referenced by employee records and downstream integrations.</p>
+            </div>
+            <div class="hero-actions">
+                <a class="button primary" th:href="@{/departments/new}">New Department</a>
+                <a class="button secondary" th:href="@{/api/departments}" target="_blank" rel="noreferrer">Open API</a>
+            </div>
+        </section>
+
+        <div class="flash success" th:if="${successMessage}" th:text="${successMessage}"></div>
+
+        <section class="metric-grid metric-grid-two">
+            <article class="metric-card">
+                <p class="metric-label">Departments</p>
+                <h3 th:text="${departmentCount}">0</h3>
+                <p class="metric-note">Official units currently managed in the registry.</p>
+            </article>
+            <article class="metric-card">
+                <p class="metric-label">Employees Linked</p>
+                <h3 th:text="${employeeCount}">0</h3>
+                <p class="metric-note">Total employees currently assigned across departments.</p>
+            </article>
+        </section>
+
+        <section class="card">
+            <div class="section-heading">
+                <div>
+                    <p class="section-kicker">Reference Data</p>
+                    <h3>Department Directory</h3>
+                </div>
+                <a class="button secondary" th:href="@{/employees}">View Employees</a>
+            </div>
+            <div class="table-wrapper">
+                <table class="data-table">
+                    <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Location</th>
+                        <th>Actions</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:if="${#lists.isEmpty(departments)}">
+                        <td colspan="4" class="empty-state">No departments found. Create one to start organizing employees.</td>
+                    </tr>
+                    <tr th:each="department : ${departments}">
+                        <td><span class="row-id" th:text="${department.id}"></span></td>
+                        <td><span class="cell-primary" th:text="${department.name}"></span></td>
+                        <td><span class="pill pill-neutral" th:text="${department.location}"></span></td>
+                        <td>
+                            <div class="action-row">
+                                <a class="button ghost" th:href="@{|/departments/${department.id}/edit|}">Edit</a>
+                                <form th:action="@{|/departments/${department.id}/delete|}" method="post">
+                                    <button type="submit" class="button danger subtle-action">Delete</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</div>
+</body>
+</html>

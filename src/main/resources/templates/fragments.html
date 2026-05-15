@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+<header th:fragment="header(activePage)">
+    <div class="nav-shell">
+        <div class="brand-block">
+            <p class="eyebrow">Employee Management System</p>
+            <h1>Workforce Operations Console</h1>
+            <p class="brand-copy">Internal administrative workspace for employee records, department structure, and operational reporting.</p>
+        </div>
+        <nav>
+            <a th:classappend="${activePage == 'employees'} ? 'active'" th:href="@{/employees}">Employees</a>
+            <a th:classappend="${activePage == 'departments'} ? 'active'" th:href="@{/departments}">Departments</a>
+            <a href="/api/employees" target="_blank" rel="noreferrer">Employee API</a>
+            <a href="/api/departments" target="_blank" rel="noreferrer">Department API</a>
+        </nav>
+    </div>
+</header>
+</body>
+</html>

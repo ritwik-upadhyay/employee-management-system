@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employees</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div class="page">
+    <div th:replace="~{fragments :: header('employees')}"></div>
+
+    <main class="content">
+        <section class="hero-panel">
+            <div class="hero-copy">
+                <p class="eyebrow">Workforce Directory</p>
+                <h2>Maintain personnel records with the structure and clarity expected in an internal operations system.</h2>
+                <p class="subtle">Monitor employee roster data, track organizational assignment, and manage structured records through both the administrative interface and REST endpoints.</p>
+            </div>
+            <div class="hero-actions">
+                <a class="button primary" th:href="@{/employees/new}">New Employee</a>
+                <a class="button secondary" th:href="@{/api/employees}" target="_blank" rel="noreferrer">Open API</a>
+            </div>
+        </section>
+
+        <div class="flash success" th:if="${successMessage}" th:text="${successMessage}"></div>
+
+        <section class="metric-grid">
+            <article class="metric-card">
+                <p class="metric-label">Total Employees</p>
+                <h3 th:text="${employeeCount}">0</h3>
+                <p class="metric-note">Current personnel records in the system.</p>
+            </article>
+            <article class="metric-card">
+                <p class="metric-label">Departments Covered</p>
+                <h3 th:text="${departmentCount}">0</h3>
+                <p class="metric-note">Organizational units represented in the directory.</p>
+            </article>
+            <article class="metric-card">
+                <p class="metric-label">Average Salary</p>
+                <h3 th:text="${'INR ' + #numbers.formatDecimal(averageSalary, 1, 'COMMA', 2, 'POINT')}">INR 0.00</h3>
+                <p class="metric-note">Calculated from currently registered employees.</p>
+            </article>
+        </section>
+
+        <section class="card">
+            <div class="section-heading">
+                <div>
+                    <p class="section-kicker">Registry</p>
+                    <h3>Employee Records</h3>
+                </div>
+                <a class="button secondary" th:href="@{/departments}">Department Directory</a>
+            </div>
+            <div class="table-wrapper">
+                <table class="data-table">
+                    <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Employee</th>
+                        <th>Department</th>
+                        <th>Contact</th>
+                        <th>Compensation</th>
+                        <th>Hire Date</th>
+                        <th>Actions</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:if="${#lists.isEmpty(employees)}">
+                        <td colspan="6" class="empty-state">No employees found. Start by adding your first record.</td>
+                    </tr>
+                    <tr th:each="employee : ${employees}">
+                        <td><span class="row-id" th:text="${employee.id}"></span></td>
+                        <td>
+                            <div class="cell-stack">
+                                <span class="cell-primary" th:text="${employee.firstName + ' ' + employee.lastName}"></span>
+                                <span class="cell-secondary" th:text="${employee.jobTitle}"></span>
+                            </div>
+                        </td>
+                        <td><span class="pill" th:text="${employee.departmentName}"></span></td>
+                        <td>
+                            <div class="cell-stack">
+                                <span class="cell-primary" th:text="${employee.email}"></span>
+                                <span class="cell-secondary" th:text="${employee.phone}"></span>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="cell-stack">
+                                <span class="cell-primary" th:text="${'INR ' + #numbers.formatDecimal(employee.salary, 1, 'COMMA', 2, 'POINT')}"></span>
+                                <span class="cell-secondary">Annual salary</span>
+                            </div>
+                        </td>
+                        <td th:text="${employee.hireDate}"></td>
+                        <td>
+                            <div class="action-row">
+                                <a class="button ghost" th:href="@{|/employees/${employee.id}/edit|}">Edit</a>
+                                <form th:action="@{|/employees/${employee.id}/delete|}" method="post">
+                                    <button type="submit" class="button danger subtle-action">Delete</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</div>
+</body>
+</html>
